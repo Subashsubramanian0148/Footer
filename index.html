@@ -35,30 +35,30 @@ button{font-family:inherit;cursor:pointer}
 .t-xs-medium{font:500 12px/16px "Open Sans"}
 
 /* Demo controls (not part of the screen) */
-.controls{display:flex;gap:20px;justify-content:center;align-items:center;padding:12px;color:#ddd;font-size:13px}
+.controls{height:56px;flex:none;display:flex;gap:20px;justify-content:center;align-items:center;padding:12px;color:#ddd;font-size:13px}
 .seg{display:inline-flex;border:1px solid #555;border-radius:6px;overflow:hidden}
 .seg button{background:none;border:0;color:#ccc;padding:6px 12px;font-size:13px}
 .seg button.on{background:#fff;color:#000;font-weight:600}
 
 /* ===== Screen 1440 x 900 ===== */
-.screen{width:100%;max-width:1440px;height:calc(100vh - 50px);min-height:560px;margin:0 auto;display:flex;background:var(--surfaces-background);overflow:hidden}
+.screen{width:100%;max-width:1440px;height:calc(100vh - 56px);min-height:560px;margin:0 auto;display:flex;background:var(--surfaces-background);overflow:hidden}
 
 /* App Bar 2.0 */
 .app-bar{width:96px;height:100%;overflow-y:auto;flex:none;background:var(--surfaces-layer-01);box-shadow:var(--shadow-1);padding:16px 8px;display:flex;flex-direction:column;gap:24px;z-index:1}
 .app-bar .rail-logo{height:24px;display:flex;justify-content:center;align-items:center}
 .menu{display:flex;flex-direction:column;gap:16px;align-items:center}
-.menu-item{width:80px;padding:8px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--text-text)}
+.menu-item{width:80px;padding:8px 4px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--text-text)}
 .menu-item i{height:24px;display:flex;align-items:center;font-size:20px;color:var(--text-subtle)}
 .menu-item.active{background:var(--brand-tertiary-bg);color:var(--brand-default)}
 .menu-item.active i{color:var(--brand-default)}
 .menu-item .mi{height:24px;display:flex;color:var(--text-text)}
 .menu-item.active .mi{color:var(--brand-default)}
-.menu-item .ml{max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .ml{max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .col{flex:1;min-width:0;display:flex;flex-direction:column}
 
 /* Navbar - Top */
-.navbar{padding:16px;display:flex;align-items:center;gap:24px;background:var(--surfaces-layer-01);flex:none;border-bottom:1px solid var(--border-subtle)}
+.navbar{height:64px;padding:0 16px;display:flex;align-items:center;gap:24px;background:var(--surfaces-layer-01);flex:none;border-bottom:1px solid var(--border-subtle)}
 .navbar .tenant{flex:1}
 .nav-actions{display:flex;align-items:center;gap:32px}
 .icon-btn{position:relative;width:32px;text-align:center;font-size:24px;color:var(--text-text);background:none;border:0}
@@ -72,7 +72,7 @@ button{font-family:inherit;cursor:pointer}
 .body{flex:1 0 auto;display:flex;align-items:stretch}
 
 /* Side panel */
-.side{width:320px;flex:none;background:var(--side-panel);box-shadow:var(--shadow-1);position:relative;z-index:1}
+.side{width:320px;flex:none;background:var(--side-panel);box-shadow:var(--shadow-1);clip-path:inset(0 -12px 0 0);position:relative;z-index:1}
 .side-header{background:var(--surfaces-layer-02);padding:16px}
 .link-back{display:inline-flex;align-items:center;gap:4px;padding:4px 0;color:var(--brand-default);background:none;border:0}
 .link-back span{border-bottom:1px solid var(--brand-default)}
