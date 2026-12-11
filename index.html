@@ -51,6 +51,9 @@ button{font-family:inherit;cursor:pointer}
 .menu-item i{height:24px;display:flex;align-items:center;font-size:20px;color:var(--text-subtle)}
 .menu-item.active{background:var(--brand-tertiary-bg);color:var(--brand-default)}
 .menu-item.active i{color:var(--brand-default)}
+.menu-item .mi{height:24px;display:flex;color:var(--text-text)}
+.menu-item.active .mi{color:var(--brand-default)}
+.menu-item .ml{max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .col{flex:1;min-width:0;display:flex;flex-direction:column}
 
@@ -178,12 +181,12 @@ button{font-family:inherit;cursor:pointer}
   <nav class="app-bar">
     <div class="rail-logo"><img src="assets/core-logo-rail.svg" width="56" height="20.701" alt="Core"></div>
     <div class="menu">
-      <button class="menu-item"><i class="fa-solid fa-gauge"></i><span class="t-xs-medium">Dashboard</span></button>
-      <button class="menu-item"><i class="fa-solid fa-file-invoice-dollar"></i><span class="t-xs-medium">Payroll</span></button>
-      <button class="menu-item active"><i class="fa-solid fa-user"></i><span class="t-xs-medium">Employee</span></button>
-      <button class="menu-item"><i class="fa-solid fa-gear"></i><span class="t-xs-medium">Plan Config</span></button>
-      <button class="menu-item"><i class="fa-solid fa-right-left"></i><span class="t-xs-medium">Transaction</span></button>
-      <button class="menu-item"><i class="fa-solid fa-grip"></i><span class="t-xs-medium">Others</span></button>
+      <button class="menu-item"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l-4 3"/><circle cx="12" cy="12" r="1.2"/><path d="M7 9.5h.01M9.5 7h.01M12 6h.01M14.5 7h.01M17 9.5h.01M17.5 13h.01"/></svg></span><span class="ml t-xs-medium">Dashboard</span></button>
+      <button class="menu-item"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="11" width="8" height="6" rx="1"/><path d="M8 14h8"/></svg></span><span class="ml t-xs-medium">Payroll</span></button>
+      <button class="menu-item active"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6z"/></svg></span><span class="ml t-xs-medium">Employee</span></button>
+      <button class="menu-item"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5l-6 6a1.4 1.4 0 0 0 2 2l6-6a4 4 0 0 0 5-5.4l-2.5 2.5-2-.5-.5-2z"/></svg></span><span class="ml t-xs-medium">Plan Config</span></button>
+      <button class="menu-item"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg></span><span class="ml t-xs-medium" title="Transaction">Transaction</span></button>
+      <button class="menu-item"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="4" height="4" rx=".8"/><rect x="10" y="7" width="4" height="4" rx=".8"/><rect x="16.5" y="7" width="4" height="4" rx=".8"/><rect x="3.5" y="13.5" width="4" height="4" rx=".8"/><rect x="10" y="13.5" width="4" height="4" rx=".8"/><rect x="16.5" y="13.5" width="4" height="4" rx=".8"/></svg></span><span class="ml t-xs-medium">Others</span></button>
     </div>
   </nav>
 
