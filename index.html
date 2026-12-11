@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Transfer Request – Core 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* ===== Components UI Kit tokens (from Figma variables) ===== */
+:root{
+  --surfaces-background:#fff; --surfaces-layer-01:#fff; --surfaces-layer-02:#f5f5f5;
+  --surfaces-layer-03:#e6e6e6; --surfaces-layer-05:#d9d9d9; --side-panel:#f6f6f6;
+  --text-text:#292929; --text-subtle:#3d3d3d; --text-subtleleast:#575757; --text-on-color:#fff; --headings:#242426;
+  --brand-default:#004dcb; --brand-tertiary-bg:#e6edfa; --brand-disabled:#96b6ea;
+  --border-strong:#b8b8b8;
+  --border-subtle:#e0e0e0;
+  --critical:#c92830; --success:#178737; --success-text:#105f27; --success-bg:#e8f3eb;
+  --shadow-1:0 2px 5px 0 #b8b8b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Open Sans",sans-serif;color:var(--text-text);background:#1e1e1e}
+button{font-family:inherit;cursor:pointer}
+
+/* Text styles */
+.t-page-title{font:600 24px/32px "Open Sans";letter-spacing:.24px;color:var(--headings)}
+.t-heading-bold{font:700 22px/24px "Open Sans";letter-spacing:.22px}
+.t-reg-bold{font:700 16px/16px "Open Sans"}
+.t-reg-semibold{font:600 16px/16px "Open Sans"}
+.t-reg-medium{font:500 16px/16px "Open Sans"}
+.t-sm-bold{font:700 14px/16px "Open Sans"}
+.t-sm-semibold{font:600 14px/16px "Open Sans"}
+.t-sm-medium{font:500 14px/16px "Open Sans"}
+.t-xs-semibold{font:600 12px/16px "Open Sans"}
+.t-xs-medium{font:500 12px/16px "Open Sans"}
+
+/* Demo controls (not part of the screen) */
+.controls{display:flex;gap:20px;justify-content:center;align-items:center;padding:12px;color:#ddd;font-size:13px}
+.seg{display:inline-flex;border:1px solid #555;border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;color:#ccc;padding:6px 12px;font-size:13px}
+.seg button.on{background:#fff;color:#000;font-weight:600}
+
+/* ===== Screen 1440 x 900 ===== */
+.screen{width:100%;max-width:1440px;height:calc(100vh - 50px);min-height:560px;margin:0 auto;display:flex;background:var(--surfaces-background);overflow:hidden}
+
+/* App Bar 2.0 */
+.app-bar{width:96px;height:100%;overflow-y:auto;flex:none;background:var(--surfaces-layer-01);box-shadow:var(--shadow-1);padding:16px 8px;display:flex;flex-direction:column;gap:24px;z-index:1}
+.app-bar .rail-logo{height:24px;display:flex;justify-content:center;align-items:center}
+.menu{display:flex;flex-direction:column;gap:16px;align-items:center}
+.menu-item{width:80px;padding:8px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--text-text)}
+.menu-item i{height:24px;display:flex;align-items:center;font-size:20px;color:var(--text-subtle)}
+.menu-item.active{background:var(--brand-tertiary-bg);color:var(--brand-default)}
+.menu-item.active i{color:var(--brand-default)}
+
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* Navbar - Top */
+.navbar{padding:16px;display:flex;align-items:center;gap:24px;background:var(--surfaces-layer-01);flex:none;border-bottom:1px solid var(--border-subtle)}
+.navbar .tenant{flex:1}
+.nav-actions{display:flex;align-items:center;gap:32px}
+.icon-btn{position:relative;width:32px;text-align:center;font-size:24px;color:var(--text-text);background:none;border:0}
+.badge-count{position:absolute;top:-6px;left:13px;background:var(--critical);color:var(--text-on-color);border-radius:16px;padding:0 8px}
+.avatar-sm{position:relative;width:32px;height:32px}
+.avatar-sm img{width:32px;height:32px;border-radius:50%;display:block}
+.avatar-sm i{position:absolute;top:2px;right:0;font-size:8px;color:var(--success);background:#fff;border-radius:50%}
+
+/* Scroll area: content + footer */
+.scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.body{flex:1 0 auto;display:flex;align-items:stretch}
+
+/* Side panel */
+.side{width:320px;flex:none;background:var(--side-panel)}
+.side-header{background:var(--surfaces-layer-02);padding:16px}
+.link-back{display:inline-flex;align-items:center;gap:4px;padding:4px 0;color:var(--brand-default);background:none;border:0}
+.link-back span{border-bottom:1px solid var(--brand-default)}
+.emp-card-wrap{padding:0 16px 16px;background:var(--surfaces-layer-02)}
+.emp-card{width:291px;background:var(--surfaces-background);border-radius:8px;box-shadow:0 0 4px 0 #0000003d;padding:12px;display:flex;flex-direction:column;gap:8px}
+.emp-top{display:flex;gap:16px}
+.emp-top img{width:80px;height:80px;border-radius:50%}
+.emp-info{display:flex;flex-direction:column;gap:8px}
+.kv{display:flex;gap:4px;align-items:center}
+.kv .k{color:var(--text-subtleleast)} .kv .v{color:var(--text-subtle)}
+.badge-text{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:2px;background:var(--success-bg);color:var(--success-text)}
+.badge-text i{font-size:10px}
+.emp-card hr{border:0;border-top:1px solid var(--border-strong)}
+
+/* Content */
+.content{flex:1;min-width:0;padding:0 16px 24px;display:flex;flex-direction:column;gap:16px}
+.page-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px 0 8px;border-bottom:1px solid var(--border-strong)}
+.page-header .actions{margin-left:auto;display:flex;gap:16px}
+.btn{border-radius:4px;padding:12px 16px;border:1px solid var(--brand-default);background:var(--surfaces-background);color:var(--brand-default)}
+.btn-primary[disabled]{background:var(--brand-disabled);border-color:var(--brand-disabled);color:var(--text-on-color);cursor:not-allowed}
+.btn-sm{padding:8px 16px}
+.assistive{display:flex;gap:4px;align-items:center;color:var(--text-subtleleast)}
+.assistive i{font-size:14px}
+.plan-bar{background:var(--surfaces-layer-02);border-radius:8px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.plan-bar .stat{width:auto!important;min-width:130px}
+.field{display:flex;flex-direction:column;gap:4px;width:300px;max-width:100%}
+.field label{color:var(--text-subtleleast)}
+.select{display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surfaces-layer-01);color:var(--text-text)}
+.select i{font-size:12px}
+.stat{padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat .k{color:var(--text-subtleleast);letter-spacing:.28px}
+.controls-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.radio-group{display:flex;flex-direction:column;gap:4px}
+.radio-group label,.toggle label{color:var(--text-subtleleast)}
+.seg-kit{display:flex}
+.seg-kit button{padding:8px 16px;border:1px solid var(--border-strong);background:var(--surfaces-layer-01);color:var(--text-text);margin-right:-1px}
+.seg-kit button:first-child{border-radius:4px 0 0 4px}
+.seg-kit button:last-child{border-radius:0 4px 4px 0}
+.seg-kit button.on{background:var(--brand-tertiary-bg);border-color:var(--brand-default);color:var(--brand-default);position:relative;z-index:1}
+.toggle{display:flex;flex-direction:column;gap:6px}
+.switch{width:44px;height:26px;border-radius:45px;background:var(--surfaces-layer-05);border:0;padding:4px;display:flex}
+.switch::before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-checked="true"]{background:var(--brand-default)}
+.switch[aria-checked="true"]::before{transform:translateX(18px)}
+.count{color:var(--text-subtleleast)} .count b{color:var(--text-text);font-weight:700}
+
+/* Table (header layer-03, 16px cells) */
+.table-wrap{overflow-x:auto;margin-top:8px}
+.table{min-width:640px;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden;background:var(--surfaces-background)}
+.tr{display:flex;border-bottom:1px solid var(--border-strong)}
+.tr:last-child{border-bottom:0}
+.th{background:var(--surfaces-layer-03);padding:12px 16px;color:var(--text-subtle)}
+.td{padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.c1{width:300px;flex:none}.c2{width:150px;flex:none}.c3{flex:1}
+.link{color:var(--brand-default);text-decoration:none;border-bottom:1px solid var(--brand-default);align-self:flex-start}
+
+/* ===== Footer (Footer / Brand variants) ===== */
+.footer{border-top:1px solid var(--border-subtle);min-height:56px;flex-wrap:wrap;gap:8px 24px;flex:none;background:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.f-stack{display:flex;flex-direction:column;gap:4px}
+.f-row{display:flex;align-items:center;gap:12px;height:20px}
+.f-row img{display:block;height:14px}
+.f-copy{color:var(--text-subtle);height:18px;display:flex;align-items:center}
+.f-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.f-links a{color:var(--brand-default);text-decoration:none;border-bottom:1px solid var(--brand-default)}
+.f-links span{color:var(--text-subtleleast)}
+
+/* ===== Responsive ===== */
+@media (max-width:1200px){
+  .side{width:280px}.emp-card{width:100%}
+}
+@media (max-width:1024px){
+  .body{flex-direction:column}
+  .side{width:100%}
+  .emp-card{max-width:420px}
+}
+@media (max-width:768px){
+  .controls{flex-wrap:wrap;gap:8px}
+  .screen{height:auto;min-height:100vh;flex-direction:column-reverse}
+  .app-bar{width:100%;height:auto;flex-direction:row;padding:4px 8px;position:sticky;bottom:0;box-shadow:0 -2px 5px 0 #b8b8b8}
+  .app-bar .rail-logo{display:none}
+  .menu{flex-direction:row;gap:0;width:100%;justify-content:space-between;overflow-x:auto}
+  .menu-item{width:auto;min-width:64px;gap:4px}
+  .scroll{overflow:visible}
+  .navbar{gap:12px}.nav-actions{gap:16px}
+  .navbar .tenant img{width:100px;height:auto}
+  .content{padding:0 12px 16px}
+  .page-header .actions{margin-left:0;width:100%}
+  .page-header .actions .btn{flex:1}
+  .t-page-title{font-size:20px;line-height:28px}
+  .field{width:100%}
+  .footer{flex-direction:column;align-items:flex-start;padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="controls">
+  Footer brand
+  <div class="seg" id="brandSeg"><button class="on" data-v="core">Core</button><button data-v="galileo">Client – Galileo</button></div>
+  Data
+  <div class="seg" id="rowSeg"><button class="on" data-v="4">Less rows</button><button data-v="12">More rows (scroll)</button></div>
+</div>
+
+<div class="screen">
+  <!-- App Bar 2.0 -->
+  <nav class="app-bar">
+    <div class="rail-logo"><img src="assets/core-logo-rail.svg" width="56" height="20.701" alt="Core"></div>
+    <div class="menu">
+      <button class="menu-item"><i class="fa-solid fa-gauge"></i><span class="t-xs-medium">Dashboard</span></button>
+      <button class="menu-item"><i class="fa-solid fa-file-invoice-dollar"></i><span class="t-xs-medium">Payroll</span></button>
+      <button class="menu-item active"><i class="fa-solid fa-user"></i><span class="t-xs-medium">Employee</span></button>
+      <button class="menu-item"><i class="fa-solid fa-gear"></i><span class="t-xs-medium">Plan Config</span></button>
+      <button class="menu-item"><i class="fa-solid fa-right-left"></i><span class="t-xs-medium">Transaction</span></button>
+      <button class="menu-item"><i class="fa-solid fa-grip"></i><span class="t-xs-medium">Others</span></button>
+    </div>
+  </nav>
+
+  <div class="col">
+    <!-- Navbar - Top -->
+    <header class="navbar">
+      <div class="tenant"><img src="assets/tenant-logo.svg" width="134.164" height="32" alt="Galileo"></div>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge-count t-xs-semibold">+25</span></button>
+        <button class="icon-btn" aria-label="Help"><i class="fa-regular fa-circle-question"></i></button>
+        <div class="avatar-sm"><img src="assets/user-avatar.png" alt=""><i class="fa-solid fa-circle-check"></i></div>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="body">
+        <!-- Side Menubar Header + Employee card -->
+        <aside class="side">
+          <div class="side-header">
+            <button class="link-back"><i class="fa-solid fa-arrow-left"></i><span class="t-reg-bold">Back</span></button>
+            <div class="t-heading-bold">Employee Details</div>
+          </div>
+          <div class="emp-card-wrap">
+            <div class="emp-card">
+              <div class="emp-top">
+                <img src="assets/employee-avatar.png" alt="Kevin Thomas">
+                <div class="emp-info">
+                  <div class="t-reg-bold">Kevin Thomas</div>
+                  <div class="kv t-sm-medium"><span class="k">SSN :</span><span class="v t-sm-semibold">AAA-GG-XXXX</span></div>
+                  <div class="kv t-sm-medium"><span class="k">ID :</span><span class="v t-sm-semibold">724010103</span></div>
+                  <div class="kv t-sm-medium"><span class="k">Status :</span><span class="badge-text t-xs-medium"><i class="fa-solid fa-shield-halved"></i>Active</span></div>
+                </div>
+              </div>
+              <hr>
+              <div class="kv"><span class="k t-xs-medium">Company :</span><span class="t-xs-semibold">Family Health of Five Ltd.</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+          <div class="page-header">
+            <h1 class="t-page-title">New Transfer Request</h1>
+            <div class="actions"><button class="btn t-reg-semibold">Cancel</button><button class="btn btn-primary t-reg-semibold" disabled>Next</button></div>
+          </div>
+          <div>
+            <div class="assistive"><i class="fa-solid fa-circle-info"></i><span class="t-reg-semibold">The available amount is reported as of 09/10/2026 and may change due to market fluctuations.</span></div>
+            <div class="plan-bar">
+              <div class="field"><label class="t-sm-semibold">Select the plan</label><div class="select t-sm-medium">Vanguard 401(k) Plan <i class="fa-solid fa-chevron-down"></i></div></div>
+              <div class="stat" style="width:155px"><span class="k t-sm-semibold">Available balance</span><span class="t-sm-bold">$3,000.00</span></div>
+              <div class="stat" style="width:139px"><span class="k t-sm-semibold">Vested balance</span><span class="t-sm-bold">$3,000.00</span></div>
+              <div class="stat" style="width:213px"><span class="k t-sm-semibold">Company name</span><span class="t-sm-bold">Family Health of Five Ltd.</span></div>
+            </div>
+          </div>
+          <div class="controls-row">
+            <div class="radio-group"><label class="t-sm-semibold">Transfer by</label>
+              <div class="seg-kit" id="transferBy"><button class="on t-reg-semibold">Percentage</button><button class="t-reg-medium">Units</button><button class="t-reg-medium">Amount</button></div>
+            </div>
+            <div class="toggle"><label class="t-sm-semibold">Source wise transfer</label><button class="switch" role="switch" aria-checked="false" id="sw"></button></div>
+          </div>
+          <div>
+            <p class="count t-sm-semibold"><b id="cnt">04/04</b> record(s) found</p>
+            <div class="table-wrap"><div class="table">
+              <div class="tr"><div class="th c1 t-reg-semibold">Investment name</div><div class="th c2 t-reg-semibold">Action</div><div class="th c3 t-reg-semibold">Transfer to</div></div>
+              <div id="rows"></div>
+            </div></div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer" id="footer">
+        <div class="f-row"><img id="fLogo" src="assets/core-logo.svg" width="37" height="14" alt="Core"><span class="f-copy t-xs-medium">© 2026 All rights reserved.</span></div>
+        <nav class="f-links t-xs-semibold"><a href="#">Privacy</a><span class="t-xs-medium">|</span><a href="#">Legal</a><span class="t-xs-medium">|</span><a href="#">Help Center</a><span class="t-xs-medium">|</span><a href="#">Contact Support</a></nav>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[["Apple Inc","$1,200.00",120],["Nasdaq next 50","$9,500.00",955],["Vanguard 500","$7,800.00",640],["S&P next 500 Index","$5,250.00",410],["Microsoft Corp","$4,250.00",310],["Amazon.com Inc","$2,800.00",145],["Vanguard Total Bond","$6,100.00",620],["Fidelity 500 Index","$3,750.00",240],["Tesla Inc","$1,950.00",85],["iShares Core MSCI EAFE","$5,400.00",480],["T. Rowe Price Growth","$2,300.00",175],["Schwab US Dividend","$4,900.00",410]];
+function rows(n){
+  document.getElementById('rows').innerHTML=DATA.slice(0,n).map(([a,b,u])=>
+   `<div class="tr"><div class="td c1"><a href="#" class="link t-reg-bold">${a.replace('&','&amp;')}</a><span class="t-sm-medium">Balance <b>${b}</b> and <b>${u} Units</b></span></div><div class="td c2"><button class="btn btn-sm t-sm-semibold" style="align-self:flex-start">Add</button></div><div class="td c3 t-sm-semibold" style="justify-content:flex-start">-</div></div>`).join('');
+  const p=String(n).padStart(2,'0');document.getElementById('cnt').textContent=p+'/'+p;document.getElementById('scroll').scrollTop=0;
+}
+function brand(v){const l=document.getElementById('fLogo');
+  if(v==='core'){l.src='assets/core-logo.svg';l.width=37;l.alt='Core';}
+  else{l.src='assets/tenant-logo.svg';l.width=59;l.alt='Galileo';}}
+function seg(id,fn){const s=document.getElementById(id);s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v);};}
+seg('brandSeg',brand);seg('rowSeg',v=>rows(+v));
+const tb=document.getElementById('transferBy');tb.onclick=e=>{const b=e.target.closest('button');if(!b)return;tb.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.className=x.className.replace(/t-reg-\w+/, x===b?'t-reg-semibold':'t-reg-medium');});};
+const sw=document.getElementById('sw');sw.onclick=()=>sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');
+rows(4);
+</script>
+</body>
+</html>
